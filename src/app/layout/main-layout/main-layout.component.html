@@ -1,0 +1,28 @@
+<nav>
+  <ul>
+    <li><a href="/tournois" (click)="navigateTo('/tournois')">Tournois</a></li>
+    <li><a href="/membre-profil" (click)="navigateTo('/membre-profil')">Profil</a></li>
+
+     @if(auth.isCheckMate()) {
+      <li><a href="/nouveau" (click)="navigateTo('/nouveau')">Créer un tournoi</a></li>
+      <li><a href="/membres" (click)="navigateTo('/membres')">Membres</a></li>
+      <li><a href="/creation-membre" (click)="navigateTo('/creation-membre')">Inscription Membre</a></li>
+    }
+    
+
+    @if(isLoggedIn()) {
+      <li><button (click)="logout()">Déconnexion</button></li>
+    } @else {
+      <li><a href="/login" (click)="navigateTo('/login')">Connexion</a></li>
+    }
+  </ul>
+</nav>
+
+
+
+<router-outlet></router-outlet>
+
+
+
+
+  

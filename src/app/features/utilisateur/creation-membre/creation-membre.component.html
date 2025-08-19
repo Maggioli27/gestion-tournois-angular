@@ -1,0 +1,63 @@
+@if (isCheckMate) {
+  <section>
+    <h2>Créer un nouveau membre</h2>
+
+    <form [formGroup]="membreForm" (ngSubmit)="onSubmit()">
+      <label>Pseudo :
+        <input formControlName="pseudo" type="text" />
+      </label>
+      @if (membreForm.get('pseudo')?.invalid && membreForm.get('pseudo')?.touched) {
+        <div class="error">Pseudo requis.</div>
+      }
+
+      <label>Email :
+        <input formControlName="email" type="email" />
+      </label>
+      @if (membreForm.get('email')?.invalid && membreForm.get('email')?.touched) {
+        <div class="error">Email invalide.</div>
+      }
+
+      <label>Genre :
+        <select formControlName="genre">
+          <option value="">Sélectionnez un genre</option>
+          <option value="Garçon">Homme</option>
+          <option value="Fille">Femme</option>
+          <option value="Autre">Autre</option>
+        </select>
+      </label>
+      @if (membreForm.get('genre')?.invalid && membreForm.get('genre')?.touched) {
+        <div class="error">Genre requis.</div>
+      }
+
+      <label>Date d'anniversaire :
+        <input formControlName="dateAnniversaire" type="date" />
+      </label>
+      @if (membreForm.get('dateAnniversaire')?.invalid && membreForm.get('dateAnniversaire')?.touched) {
+        <div class="error">Date d'anniversaire requise.</div>
+      }
+
+      <label>ELO :
+        <input formControlName="elo" type="number" min="1200" />
+      </label>
+      @if (membreForm.get('elo')?.invalid && membreForm.get('elo')?.touched) {
+        <div class="error">ELO requis et doit être supérieur ou égal à 0.</div>
+      }
+
+      <button type="submit" [disabled]="membreForm.invalid">Créer</button>
+    </form>
+
+    @if (motDePasseGenere) {
+      <div class="success">
+        Membre créé avec succès !<br />
+        Mot de passe généré : <strong>{{ motDePasseGenere }}</strong><br />
+        Pensez à transmettre ce mot de passe au membre.
+      </div>
+    }
+
+    @if (erreur) {
+      <div class="error">{{ erreur }}</div>
+    }
+  </section>
+} @else {
+  <p>Accès refusé. Vous devez être CheckMate pour créer un membre.</p>
+}

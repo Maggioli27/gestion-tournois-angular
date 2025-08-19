@@ -1,0 +1,15 @@
+<ul>
+  @for (tournoi of tournois; track tournoi.id) {
+    <li>
+      <div class="tournoi-info">
+        <strong>{{ tournoi.nom }}</strong> à {{ tournoi.lieu || 'Lieu inconnu' }}<br>
+        Statut : {{ tournoi.statut }}<br>
+        Fin inscriptions : {{ tournoi.dateFinInscription | date:'shortDate' }}
+        <a [routerLink]="['/tournois', tournoi.id]">Voir détails</a>
+      </div>
+      @if (auth.isCheckMate()) {
+        <button (click)="deleteTournoi(tournoi.id)">Supprimer</button>
+      }
+    </li>
+  }
+</ul>

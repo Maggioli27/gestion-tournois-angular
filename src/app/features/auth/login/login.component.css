@@ -1,0 +1,61 @@
+/* ====== CENTRAGE DU FORMULAIRE ====== */
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background-color: #f0f2f5;
+  padding: 1rem;
+}
+
+/* ====== FORMULAIRE ====== */
+form {
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ====== LABELS ====== */
+label {
+  font-weight: 600;
+  color: #2f3640;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* ====== CHAMPS DE SAISIE ====== */
+input {
+  width: 100%;
+  padding: 0.65rem;
+  font-size: 1rem;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+  transition: border 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0984e3;
+}
+
+/* ====== BOUTON ====== */
+button[type="submit"] {
+  background-color: #6c5ce7;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #55efc4;
+}

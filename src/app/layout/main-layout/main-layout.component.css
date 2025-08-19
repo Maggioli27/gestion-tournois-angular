@@ -1,0 +1,45 @@
+/* ===== NAVBAR GLOBALE ===== */
+nav {
+  background-color: #2d3436;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== LIENS NAVBAR ===== */
+nav li a,
+nav li button {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav li a:hover,
+nav li button:hover {
+  background-color: #6c5ce7;
+  color: #fff;
+}
+
+/* ===== BOUTON DÉCONNEXION ===== */
+nav li button {
+  background-color: transparent;
+}

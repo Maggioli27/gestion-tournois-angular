@@ -1,0 +1,10 @@
+<div class="centered"><form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="identifiant">Identifiant</label><br>
+  <input id="identifiant" formControlName="identifiant"><br><br>
+
+  <label for="MotDePasse">Mot de passe</label><br>
+  <input id="MotDePasse" type="password" formControlName="MotDePasse"><br><br>
+
+  <button type="submit">Se connecter</button>
+</form></div>
+

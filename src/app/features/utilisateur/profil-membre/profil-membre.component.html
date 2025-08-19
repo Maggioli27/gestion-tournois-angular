@@ -1,0 +1,65 @@
+@if (membre) {
+  <section>
+    <h2>Profil de {{ membre.pseudo }}</h2>
+
+    <form [formGroup]="membreForm" (ngSubmit)="onSubmit()">
+
+      <label>Pseudo :
+        <input type="text" formControlName="pseudo" />
+      </label>
+      @if (membreForm.get('pseudo')?.invalid && membreForm.get('pseudo')?.touched) {
+        <p class="error">Pseudo requis.</p>
+      }
+
+      <label>Genre :
+        <select formControlName="genre">
+          <option value="Garçon">Garçon</option>
+          <option value="Fille">Fille</option>
+          <option value="Autre">Autre</option>
+        </select>
+      </label>
+      @if (membreForm.get('genre')?.invalid && membreForm.get('genre')?.touched) {
+        <p class="error">Genre requis.</p>
+      }
+
+      <label>Email :
+        <input type="email" formControlName="email" />
+      </label>
+      @if (membreForm.get('email')?.invalid && membreForm.get('email')?.touched) {
+        <p class="error">Email invalide.</p>
+      }
+
+      <label>Date d’anniversaire :
+        <input type="date" formControlName="dateAnniversaire" />
+      </label>
+      @if (membreForm.get('dateAnniversaire')?.invalid && membreForm.get('dateAnniversaire')?.touched) {
+        <p class="error">Date requise.</p>
+      }
+
+      <label>Elo :
+        <input type="number" formControlName="elo" />
+      </label>
+      @if (membreForm.get('elo')?.invalid && membreForm.get('elo')?.touched) {
+        <p class="error">Elo doit être un nombre positif.</p>
+      }
+
+      <label>Mot de passe (laisser vide pour ne pas changer) :
+        <input type="password" formControlName="motDePasse" />
+      </label>
+      @if (membreForm.get('motDePasse')?.invalid && membreForm.get('motDePasse')?.touched) {
+        <p class="error">Minimum 6 caractères requis.</p>
+      }
+
+      <label>Confirmer mot de passe :
+        <input type="password" formControlName="confirmMotDePasse" />
+      </label>
+      @if (membreForm.errors?.['mismatch'] && membreForm.get('confirmMotDePasse')?.touched) {
+        <p class="error">Les mots de passe ne correspondent pas.</p>
+      }
+
+      <button type="submit" [disabled]="membreForm.invalid">Sauvegarder</button>
+    </form>
+  </section>
+} @else {
+  <p>Chargement du profil...</p>
+}

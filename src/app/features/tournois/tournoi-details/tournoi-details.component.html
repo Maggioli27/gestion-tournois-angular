@@ -1,0 +1,25 @@
+@if (tournoi === null) { 
+  <p class="loading">Chargement...</p>
+} @else {
+  <div class="details-container">
+    <h2>{{ tournoi.nom }}</h2>
+    <p><strong>Lieu :</strong> {{ tournoi.lieu || 'Non défini' }}</p>
+    <p><strong>Statut :</strong> {{ tournoi.statut }}</p>
+    <p><strong>Joueurs inscrits :</strong> {{ tournoi.nombreJoueursInscrits }}</p>
+    <p><strong>Genre :</strong> 
+      @if (tournoi.uniquementFemmes) {
+        Réservé aux femmes
+      } @else {
+        Mixte
+      }
+    </p>
+    <p><strong>Catégories :</strong> {{ tournoi.categories.join(', ') }}</p>
+    <p><strong>ELO :</strong> {{ tournoi.eloMin || '-' }} - {{ tournoi.eloMax || '-' }}</p>
+    <p><strong>Date de fin d'inscription :</strong> {{ tournoi.dateFinInscription | date:'shortDate' }}</p>
+    <p><strong>Ronde courante :</strong> {{ tournoi.NumRonde }}</p>
+
+    <button (click)="sinscrire()">S'inscrire à ce tournoi</button>
+    <button (click)="desinscrire(tournoi.id)" class="btn btn-danger">Me désinscrire</button>
+    <button (click)="goBack()">Retour à la liste</button>
+  </div>
+}

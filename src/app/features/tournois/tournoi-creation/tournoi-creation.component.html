@@ -1,0 +1,77 @@
+
+<h2>Créer un nouveau tournoi</h2>
+
+<div class="form-wrapper">
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <label>
+    Nom *
+    <input type="text" formControlName="nom" />
+  </label>
+  <br />
+
+  <label>
+    Lieu
+    <input type="text" formControlName="lieu" />
+  </label>
+  <br />
+
+  <label>
+    Joueurs min *
+    <input type="number" formControlName="minJoueurs" min="2" max="32" />
+  </label>
+  <br />
+
+  <label>
+    Joueurs max *
+    <input type="number" formControlName="maxJoueurs" min="2" max="32" />
+  </label>
+  <br />
+
+  <label>
+    Elo min
+    <input type="number" formControlName="eloMin" />
+  </label>
+  <br />
+
+  <label>
+    Elo max
+    <input type="number" formControlName="eloMax" />
+  </label>
+  <br />
+
+  <label>
+    Uniquement Femmes
+    <input type="checkbox" formControlName="uniquementFemmes" />
+  </label>
+  <br />
+
+  <label>
+    Date fin inscription *
+    <input type="date" formControlName="dateFinInscription" />
+  </label>
+  <br />
+
+  <fieldset formGroupName="categories">
+    <legend>Catégories</legend>
+
+    <label>
+      <input type="checkbox" formControlName="junior" /> Junior
+    </label>
+
+    <label>
+      <input type="checkbox" formControlName="senior" /> Senior
+    </label>
+
+    <label>
+      <input type="checkbox" formControlName="veteran" /> Veteran
+    </label>
+
+  </fieldset>
+  <br />
+
+  <button type="submit" [disabled]="form.invalid">Créer</button>
+  <button type="button" (click)="goBack()">Retour</button>
+
+</form>
+</div>

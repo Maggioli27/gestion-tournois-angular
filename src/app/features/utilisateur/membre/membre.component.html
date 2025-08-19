@@ -1,0 +1,17 @@
+<h2>Liste des membres</h2>
+
+@if (membres.length === 0) {
+  <p>Aucun membre trouvé.</p>
+} @else {
+  <ul>
+    @for (membre of membres; track membre.id) {
+      <li>
+        <strong>{{ membre.pseudo }}</strong> ({{ membre.email }}) – {{ membre.role }}
+        @if (auth.isCheckMate()) {
+          <button (click)="deleteMembre(membre.id)">Supprimer</button>
+        }
+      </li>
+    }
+  </ul>
+}
+
